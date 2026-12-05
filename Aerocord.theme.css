@@ -1,0 +1,363 @@
+/**
+* @name Aerocord
+* @author TK50P (@Seoul4083)
+* @version 2.9
+* @description Fast, lag-free clear transparency without purple tint, transparent chat box, neutral context menus, and transparent settings.
+*/
+
+/* === 1. Neutral Monochrome Brand & Alpha Palette === */
+[data-popout-root],
+:root {
+  --brand-experiment: #8a8a93;
+  --brand-100: #f2f2f3;
+  --brand-130: #ebebed;
+  --brand-160: #e3e3e6;
+  --brand-200: #dcdce0;
+  --brand-230: #d4d4d8;
+  --brand-260: #ccccd1;
+  --brand-300: #c4c4ca;
+  --brand-330: #bcbcc2;
+  --brand-360: #b4b4bb;
+  --brand-400: #acacb4;
+  --brand-430: #a3a3ac;
+  --brand-460: #9999a3;
+  --brand-500: #8a8a93;
+  --brand-530: #7c7c85;
+  --brand-560: #6e6e77;
+  --brand-600: #606068;
+  --brand-630: #48484f;
+  --brand-660: #3a3a40;
+  --brand-700: #2e2e33;
+  --brand-730: #242428;
+  --brand-760: #1c1c20;
+  --brand-800: #161619;
+  --brand-830: #121215;
+  --brand-860: #0e0e11;
+  --brand-900: #000000;
+  --brand-05a: rgba(255, 255, 255, 0.05);
+  --brand-10a: rgba(255, 255, 255, 0.10);
+  --brand-15a: rgba(255, 255, 255, 0.15);
+  --brand-20a: rgba(255, 255, 255, 0.20);
+  --brand-25a: rgba(255, 255, 255, 0.25);
+  --brand-30a: rgba(255, 255, 255, 0.30);
+  --brand-35a: rgba(255, 255, 255, 0.35);
+  --brand-40a: rgba(255, 255, 255, 0.40);
+  --brand-45a: rgba(255, 255, 255, 0.45);
+  --brand-50a: rgba(255, 255, 255, 0.50);
+  --brand-55a: rgba(255, 255, 255, 0.55);
+  --brand-60a: rgba(255, 255, 255, 0.60);
+  --brand-65a: rgba(255, 255, 255, 0.65);
+  --brand-70a: rgba(255, 255, 255, 0.70);
+  --brand-75a: rgba(255, 255, 255, 0.75);
+  --brand-80a: rgba(255, 255, 255, 0.80);
+  --brand-85a: rgba(255, 255, 255, 0.85);
+  --brand-90a: rgba(255, 255, 255, 0.90);
+  --brand-95a: rgba(255, 255, 255, 0.95);
+}
+
+/* === 2. Core Variables (Neutral Clear) === */
+.theme-dark,
+.theme-light,
+.theme-darker,
+.theme-midnight,
+:root {
+  --header-primary: #ffffff;
+  --header-secondary: #c8c8ce;
+  --header_primary: #ffffff;
+  --header_secondary: #c8c8ce;
+  --text-primary: #ffffff;
+  --text-secondary: #c8c8ce;
+  --text-tertiary: #b0b0b8;
+  --text-normal: #ffffff;
+  --text-muted: #c8c8ce;
+  --text-link: #58e0fe;
+  --text-link-low-saturation: #57c3ff;
+  --text-positive: #93ffee;
+  --text-warning: #ffdd59;
+  --text-danger: #ff55aa;
+  --text-brand: #d4d4d8;
+
+  --background-primary: transparent;
+  --background-secondary: transparent;
+  --background-secondary-alt: transparent;
+  --background-tertiary: transparent;
+  --background-accent: rgba(255, 255, 255, 0.16);
+  --background-floating: rgba(24, 24, 27, 0.92);
+  --background-nested-floating: rgba(32, 32, 36, 0.92);
+  --background-mobile-primary: transparent;
+  --background-mobile-secondary: transparent;
+
+  --bg-base-primary: transparent;
+  --bg-base-secondary: transparent;
+  --bg-base-tertiary: transparent;
+  --background-base-low: transparent;
+  --background-base-lower: transparent;
+  --background-base-lowest: transparent;
+  --background-surface-high: rgba(255, 255, 255, 0.08);
+  --background-surface-higher: rgba(255, 255, 255, 0.12);
+  --background-surface-highest: rgba(255, 255, 255, 0.16);
+  --app-frame-background: transparent;
+  --card-primary-bg: rgba(255, 255, 255, 0.07);
+  --card-secondary-bg: rgba(255, 255, 255, 0.05);
+
+  --bg-overlay-1: transparent;
+  --bg-overlay-2: transparent;
+  --bg-overlay-3: transparent;
+  --bg-overlay-floating: rgba(24, 24, 27, 0.92);
+  --bg-overlay-app-frame: transparent;
+
+  --chat-background: transparent;
+  --chat-border: rgba(255, 255, 255, 0.12);
+  --chat-input-container_background: transparent;
+  --chat-text-input-background: transparent;
+  --channeltextarea-background: transparent;
+  --channelTextArea_background: transparent;
+  --channels-default: #b8b8c0;
+  --channel-icon: #b8b8c0;
+  --channel-text-area-placeholder: rgba(255, 255, 255, 0.5);
+
+  --background-modifier-hover: rgba(255, 255, 255, 0.10);
+  --background-modifier-selected: rgba(255, 255, 255, 0.16);
+  --background-modifier-accent: rgba(255, 255, 255, 0.14);
+  --background-modifier-active: rgba(255, 255, 255, 0.14);
+  --background-mod-subtle: rgba(255, 255, 255, 0.07);
+  --background-mod-normal: rgba(255, 255, 255, 0.12);
+  --background-mod-strong: rgba(255, 255, 255, 0.18);
+
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-normal: rgba(255, 255, 255, 0.20);
+  --border-strong: rgba(255, 255, 255, 0.30);
+  --border-faint: rgba(255, 255, 255, 0.06);
+
+  --modal-background: transparent;
+  --modal-footer-background: transparent;
+  --scrollbar-thin-thumb: rgba(255, 255, 255, 0.22);
+  --scrollbar-thin-track: transparent;
+  --scrollbar-auto-thumb: rgba(255, 255, 255, 0.22);
+  --scrollbar-auto-track: transparent;
+  --input-background: rgba(255, 255, 255, 0.08);
+  --input-border: rgba(255, 255, 255, 0.18);
+  --input-placeholder-text: #d4d4d8;
+  --logo-primary: #ffffff;
+  --control-brand-foreground: #d4d4d8;
+  --control-brand-foreground-new: #d4d4d8;
+  --background-mentioned: rgba(255, 221, 89, 0.12);
+  --background-mentioned-hover: rgba(255, 221, 89, 0.16);
+  --background-message-hover: rgba(255, 255, 255, 0.05);
+  --background-message-highlight: rgba(255, 255, 255, 0.10);
+  --background-message-highlight-hover: rgba(255, 255, 255, 0.14);
+  --activity-card-background: rgba(255, 255, 255, 0.07);
+  --textbox-markdown-syntax: rgba(255, 255, 255, 0.15);
+  --spoiler-revealed-background: rgba(255, 255, 255, 0.12);
+  --spoiler-hidden-background: rgba(60, 60, 66, 0.85);
+  --focus-primary: #ffffff;
+  --interactive-normal: #ffffff;
+  --interactive-muted: rgba(255, 255, 255, 0.35);
+  --interactive-hover: #ffffff;
+  --interactive-active: #ffffff;
+}
+
+.custom-theme-background,
+.custom-theme-background .theme-dark {
+  --custom-theme-background: transparent;
+  --custom-theme-base-color: transparent;
+  --theme-base-color: transparent;
+  --background-base-low: transparent;
+  --background-base-lowest: transparent;
+}
+
+/* === 3. Transparent Chat Input Box === */
+main[class^="chatContent_"] form[class^="form_"],
+main[class^="chatContent_"] form[class^="form_"]::before,
+main[class^="chatContent_"] form[class^="form_"]::after,
+div[class^="channelTextArea_"],
+div[class^="scrollableContainer_"],
+div[class^="themedBackground_"],
+div[class^="channelBottomBarArea_"] {
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+main[class^="chatContent_"] form[class^="form_"] div[class^="attachedBars_"] {
+  background-color: rgba(24, 24, 27, 0.65) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+div[class^="channelTextArea_"] button[class*="emojiButton_"] {
+  background: transparent !important;
+}
+
+button[class*="emojiButtonNormal"] > div > div {
+  filter: grayscale(1) brightness(1.25) !important;
+}
+
+div[class^="messagesWrapper_"] {
+  overflow: hidden !important;
+  mask-image: linear-gradient(to bottom, black calc(100% - 14px), transparent 100%) !important;
+  -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 14px), transparent 100%) !important;
+}
+
+/* === 4. Neutral Context Menus, Popouts & Autocomplete (No Purple) === */
+div[class*="menu_"],
+div[role="menu"],
+div[class*="submenu_"],
+div[class*="popout_"],
+div[class*="autocomplete_"],
+div[class*="tooltip_"],
+div[class*="queryContainer_"],
+div[class*="resultsGroup_"] {
+  background-color: rgba(24, 24, 27, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+div[class*="autocomplete_"] div[class*="categoryHeader"] {
+  background-color: rgba(32, 32, 36, 0.94) !important;
+}
+
+div[class*="item_"][class*="focused_"],
+div[class*="autocompleteRow_"][aria-selected="true"] {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* === 5. Guild Navigation === */
+[aria-owns="guild-list-unread-dms"] [class*="childWrapper"] {
+  content: url(https://raw.githubusercontent.com/TK50P/poshmiku/refs/heads/main/pattingmiku.png);
+}
+[aria-owns="guild-list-unread-dms"] [class*="childWrapper"] > svg {
+  display: none;
+}
+
+nav[class*="guilds_"] foreignObject > div[data-list-item-id^="guildsnav_"] {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+nav[class*="guilds_"] div[data-list-item-id="guildsnav___home"],
+nav[class*="guilds_"] [data-list-item-id="guildsnav___home"] [class*="childWrapper_"],
+nav[class*="guilds_"] [data-list-item-id="guildsnav___home"] [class*="wrapper_"] {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+nav[class*="guilds_"] span[class^="expandedFolderBackground_"] {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+nav[class*="guilds_"] div[class^="folder_"][class*="hover_"] {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+nav[class*="guilds_"] [data-list-item-id="guildsnav___home"] svg[class^="homeIcon_"] {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23ffffff' viewBox='172.3 169 667.59 666.93'%3E%3Cpath d='M839.88,498.33C836.41,597.16,802,678,733.48,743.4c-50.3,48-110.29,77.38-178.9,88.38-78.6,12.6-151.76-4-219.18-45C253.62,737,201.92,664.49,180.6,571.45c-20.23-88.28-2.81-170.83,45.58-246.52,50.72-79.32,123.26-129,215.15-148.58,92.93-19.8,178.45,1.07,255.31,55.33,77.14,54.47,122.94,129.61,138.43,222.85C837.72,470.43,838.63,486.61,839.88,498.33ZM584.51,254.09c-15.54,1.61-31.25,2.23-46.58,5C461,272.87,402.78,314.13,364.2,381.85c-30.55,53.62-38,111.92-27.16,172.07,14.7,81.39,59.92,141.22,133.65,178.43C527.57,761.06,588.22,766,649.16,750.1c88.5-23.07,147.26-79.87,175.61-166.91,13-39.78,14-80.86,7.29-122.05-8.95-54.6-33.78-101.08-74-138.82C709.44,276.72,651.12,255.12,584.51,254.09Z M498.39,548.53C479.6,546.93,461,533,456.17,511.71c-3.38-15.07,3.85-26.8,13.89-37,6.56-6.63,14.77-11.34,24.05-12.1a40.12,40.12,0,0,1,18.31,2.95c16.06,6.86,26.16,19.25,28.63,36.76.66,4.66-.53,9.94-2.13,14.49A47.84,47.84,0,0,1,498.39,548.53Z M679.75,461.81c19.26,1.58,38.93,15.78,43.09,38.5,2.65,14.43-4.36,26-14.38,35.39C683.61,558.92,646.14,546,638,511.8c-2.39-10.06.88-18.73,5.87-27C652.22,471.15,664.67,463.75,679.75,461.81Z'%3E%3C/path%3E%3C/svg%3E") center/cover no-repeat;
+  min-width: 48px;
+  min-height: 48px;
+  transform: scale(0.7);
+}
+nav[class*="guilds_"] [data-list-item-id="guildsnav___home"] svg[class^="homeIcon_"] path {
+  fill: transparent;
+}
+
+/* === 6. Status Dots === */
+rect[fill^="hsl(139"],
+foreignObject[mask="url(#svg-mask-status-online)"] > div,
+div[class^="dotOnline"] {
+  fill: #95fff0 !important;
+  background-color: #95fff0 !important;
+}
+rect[fill^="hsl(38"],
+foreignObject[mask="url(#svg-mask-status-idle)"] > div {
+  fill: #ffdd59 !important;
+  background-color: #ffdd59 !important;
+}
+rect[fill^="hsl(359"],
+foreignObject[mask="url(#svg-mask-status-dnd)"] > div {
+  fill: #ff55aa !important;
+  background-color: #ff55aa !important;
+}
+rect[fill^="hsl(262"],
+foreignObject[mask="url(#svg-mask-status-streaming)"] > div,
+div[class^="dotstreaming"] {
+  fill: #a1a1aa !important;
+  background-color: #a1a1aa !important;
+}
+rect[fill^="hsl(214"],
+foreignObject[mask="url(#svg-mask-status-offline)"] > div,
+div[class^="dotOffline"] {
+  fill: #a1a1aa !important;
+  background-color: #a1a1aa !important;
+}
+
+/* === 7. Main Window Clear Transparency === */
+html,
+body,
+#app-mount,
+div[class*="appMount_"],
+div[class*="app_"],
+div[class*="bg_"],
+div[class*="layers_"],
+div[class*="baseLayer_"],
+div[class*="base_"],
+div[class*="content_"],
+nav[class*="guilds_"],
+div[class*="sidebar_"],
+div[class*="sidebarList_"],
+main[class*="chatContent_"],
+div[class*="chat_"],
+div[class*="messagesWrapper_"],
+div[class*="scroller_"],
+aside[class*="membersWrap_"],
+div[class*="members_"],
+section[class*="title_"],
+section[class*="panels_"],
+div[id="vc-spotify-player"],
+main[class*="container_"] > div[class*="tabBody_"],
+div[class*="peopleColumn_"],
+div[class*="nowPlayingColumn_"] {
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+/* === 8. Transparent Interior Inside Settings & Modals === */
+div[role="dialog"],
+[data-mana-component="modal"],
+div[class*="standardSidebarView_"],
+div[class*="settingsPage_"] {
+  --background-primary: transparent !important;
+  --background-secondary: transparent !important;
+  --background-secondary-alt: transparent !important;
+  --background-tertiary: transparent !important;
+  --bg-base-primary: transparent !important;
+  --bg-base-secondary: transparent !important;
+  --bg-base-tertiary: transparent !important;
+  --background-base-low: transparent !important;
+  --background-base-lower: transparent !important;
+  --background-base-lowest: transparent !important;
+  --modal-background: transparent !important;
+  --modal-footer-background: transparent !important;
+  background-color: transparent !important;
+  background: transparent !important;
+}
+div[role="dialog"] div[class*="sidebarRegion_"],
+div[role="dialog"] nav[class*="sidebar_"],
+div[class*="standardSidebarView_"] div[class*="sidebarRegion_"] {
+  background-color: transparent !important;
+  background: transparent !important;
+}
+div[role="dialog"] div[class*="contentRegion_"],
+div[role="dialog"] div[class*="contentRegionScroller_"],
+div[role="dialog"] div[class*="scroller_"],
+div[class*="standardSidebarView_"] div[class*="contentRegion_"],
+div[class*="standardSidebarView_"] div[class*="contentRegionScroller_"] {
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+/* Cut off DM list above the user profile panel */
+div[class*="base_"] nav[class*="privateChannels_"] div[class*="scroller_"] {
+  margin-bottom: 56px !important;
+  mask-image: linear-gradient(to bottom, black calc(100% - 6px), transparent 100%) !important;
+  -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 6px), transparent 100%) !important;
+}
+
+/* Cut off Server channel list with a smaller offset so there's no huge gap */
+div[class*="base_"] nav[class*="container_"] div[class*="scroller_"] {
+  margin-bottom: 7px !important;
+  mask-image: linear-gradient(to bottom, black calc(100% - 6px), transparent 100%) !important;
+  -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 6px), transparent 100%) !important;
+}
